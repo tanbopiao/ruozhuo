@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.tanbopiao/ruozhuo",
+  "title": "若拙 ruozhuo",
+  "description": "Minimal agent harness: ~200-word prompt, one bash tool, self-editable transcript. Zero-dependency single file, MCP stdio.",
+  "version": "0.1.0",
+  "websiteUrl": "https://gitcode.com/zongyuangen/ruozhuo",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "ruozhuo",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/tanbopiao/ruozhuo",
+    "source": "github"
+  }
+}

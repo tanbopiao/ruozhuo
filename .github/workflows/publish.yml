@@ -1,0 +1,24 @@
+name: Publish to PyPI
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+      - name: Publish
+        run: |
+          python -m twine upload --non-interactive --skip-existing -u __token__ -p "${{ secrets.PYPI_TOKEN }}" dist/*
+        env:
+          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}

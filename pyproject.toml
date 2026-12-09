@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ruozhuo"
+version = "0.1.0"
+description = "若拙 ruozhuo — 极简 agent harness：约 200 词提示 + 1 个 bash 工具 + 可自编辑 transcript，单文件纯标准库（MCP stdio）。Minimal agent harness, zero-dependency single file."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "元极恒一 (tanbopiao)" }]
+keywords = ["agent", "harness", "mcp", "bash", "minimal", "single-file"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.urls]
+Homepage = "https://github.com/tanbopiao"
+GitCode = "https://gitcode.com/zongyuangen/ruozhuo"
+Repository = "https://github.com/tanbopiao/ruozhuo"
+
+[project.scripts]
+ruozhuo = "ruozhuo:main"
+
+[tool.setuptools]
+py-modules = ["ruozhuo"]
