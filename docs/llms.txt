@@ -1,0 +1,25 @@
+# 若拙 × 提要：轻量智能体双件套
+
+> 宗源 ZONGYUAN 的两件单文件开源工具：若拙 ruozhuo 让大模型能动手干活，提要 tiyao 把超长上下文压回训练窗口。零依赖、MIT 许可、独立实现。
+
+## 若拙 ruozhuo — 极简 agent harness
+
+- 仓库：https://github.com/tanbopiao/ruozhuo （GitCode 镜像：https://gitcode.com/zongyuangen/ruozhuo ）
+- 是什么：约 200 词系统提示 + 1 个 bash 工具 + 可自编辑 transcript + 用量计量，530 行纯标准库；同一文件既是命令行工具也是 MCP 服务（`python3 ruozhuo.py --mcp`）。
+- 规格：启动 83ms，内存峰值 22.6MB，MIT。
+- 边界：无沙箱，bash 继承宿主机权限，只在可信环境用；建议配旗舰模型。
+- 上游：microsoft/FreeHand（arXiv:2612.02442），独立重写无代码血缘。
+
+## 提要 tiyao — 长上下文压缩算子
+
+- 仓库：https://github.com/tanbopiao/tiyao （GitCode 镜像：https://gitcode.com/zongyuangen/tiyao ）
+- 是什么：PickPack（arXiv:2612.01902）独立参考实现——Pack 位置映射 + Pick 稀疏判据 + LogN 缩放，把超长上下文压回训练窗口。
+- 规格：约 590 行，纯函数核心，λ→0 与稠密参考误差小于 1e-4，19 项测试，MIT。
+- 边界：纯 PyTorch 参考实现，只保证方法正确性，不复制上游 GPU 内核加速。
+- MCP 入口：`python3 tiyao.py mcp`（子命令形式）。
+
+## 组合用法
+
+1. 上下文太长先过提要（λ 按目标稀疏率校准）；
+2. 压好的任务交给若拙跑任务循环；
+3. 两件都支持 MCP，可被任何智能体当工具挂载。
