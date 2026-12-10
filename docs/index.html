@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>若拙 × 提要：轻量智能体双件套</title>
+<!--
+本页规范：
+1. 页面任务=产品介绍：向开发者介绍若拙与提要两件开源工具各是什么、规格如何、去哪获取。
+2. 阅读问题=读者读完应能回答：这两件工具是什么、规格与边界、仓库与论文链接在哪。
+3. 视觉风格=终端机房材质：命令行屏幕的浅色辉光底 + 终端绿与链路蓝两路身份色，冷静可信。
+4. 视觉锚点=开场「一外一内」关系示意 SVG，服务「两件工具分工互补」这一主张。
+5. 配色推演=材料取自终端屏幕光：大底是屏幕辉光的浅淡化（近白微绿），非深色终端壳复刻；
+   若拙用终端绿，提要用链路蓝，对读身份色差明显；warn 只标边界。非品牌套复刻。
+   --bg #f5f7f5 / --soft #e8eee9 / --ink #1c2a24 / --ink-soft #5a6b62 / --line #d2dcd5
+   --accent #0e7a52 / --accent-2 #3556c4 / --warn #a3540e
+6. 本页版式=编号模块（词条扫读形态）+ 对照表 + 步骤纵轴（组合用法）。
+7. 栏目标=开源双件套
+8. 开场媒介=关系示意（SVG）：证明「若拙包在模型外面，提要压在上下文里面」；
+   图失败时正文编号模块仍独立可读。
+9. 图下主张=若拙包在模型外面让它动手，提要压在上下文里面省窗口——一外一内，互不替代。
+10. 本页附属=页末出处与许可句；无真图（对象是抽象软件层，无实物可拍）。
+11. 首屏冒险=开场关系示意与双入口按钮。
+12. 示意角色=抽象机制用矢量；两件工具都是不可见的软件层，SVG 是唯一能讲清分工的媒介。
+-->
+<style>
+:root{
+  --bg:#f5f7f5; --soft:#e8eee9; --ink:#1c2a24; --ink-soft:#5a6b62;
+  --line:#d2dcd5; --accent:#0e7a52; --accent-2:#3556c4; --warn:#a3540e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:16px; line-height:1.7; padding:0 0 48px;
+}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px}
+.kicker{font-size:13px;color:var(--accent);letter-spacing:.18em;margin-top:34px}
+h1{font-size:30px;line-height:1.3;font-weight:700;margin-top:6px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;
+  min-height:44px;padding:8px 20px;border-radius:6px;
+  font-size:15px;font-weight:600;text-decoration:none}
+.btn.green{background:var(--accent);color:#fff}
+.btn.blue{background:var(--accent-2);color:#fff}
+.btn.ghost{border:1px solid var(--line);color:var(--ink);background:transparent}
+.btn:hover{opacity:.88}
+figure{margin-top:26px}
+figure svg{width:100%;max-width:100%;height:auto;display:block}
+figcaption{font-size:13.5px;color:var(--ink-soft);margin-top:8px}
+.lead{margin-top:26px;color:var(--ink)}
+.mod{margin-top:52px}
+.mod-head{display:flex;align-items:baseline;gap:12px}
+.mod-num{font-size:15px;font-weight:600;background:var(--soft);
+  padding:2px 9px;border-radius:4px;flex:none}
+.mod-num.green{color:var(--accent)}
+.mod-num.blue{color:var(--accent-2)}
+.mod-head h2{font-size:22px;font-weight:700}
+.mod p{margin-top:10px}
+.mod ul{margin-top:10px;padding-left:1.2em}
+.mod li{margin-top:6px}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.spec span{background:var(--soft);border-radius:4px;padding:4px 10px;
+  font-size:13.5px;color:var(--ink)}
+h3{font-size:16px;font-weight:700;margin-top:22px}
+pre{background:var(--soft);border:1px solid var(--line);border-radius:6px;
+  padding:12px 14px;overflow-x:auto;margin-top:10px}
+code{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13.5px;color:var(--ink)}
+p code,li code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:13.5px}
+.boundary{background:var(--soft);border-radius:6px;padding:14px 16px;margin-top:14px}
+.boundary p{margin-top:0;font-size:15px}
+.boundary ul{padding-left:1.2em;margin-top:6px}
+.boundary li{font-size:15px;margin-top:4px}
+.boundary .tag{color:var(--warn);font-weight:700}
+.table-scroll{overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;
+  border:1px solid var(--line)}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:700}
+th.rz{color:var(--accent)}
+th.ty{color:var(--accent-2)}
+td:first-child{white-space:nowrap;font-weight:600;font-size:14px}
+.table-scroll table{min-width:560px}
+.steps{margin-top:14px;list-style:none}
+.steps li{position:relative;padding:0 0 18px 34px}
+.steps li::before{content:attr(data-n);position:absolute;left:0;top:1px;
+  width:22px;height:22px;border-radius:50%;background:var(--soft);
+  color:var(--accent);font-size:13px;font-weight:700;
+  display:flex;align-items:center;justify-content:center}
+.steps li::after{content:"";position:absolute;left:10.5px;top:26px;bottom:2px;
+  width:1px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps b{font-weight:700}
+.links{margin-top:14px;display:flex;flex-wrap:wrap;gap:10px}
+.links a{font-size:14px;color:var(--accent-2);text-decoration:underline;
+  text-underline-offset:3px;min-height:32px;display:inline-flex;align-items:center}
+.endnote{margin-top:48px;font-size:13.5px;color:var(--ink-soft)}
+.endnote p{margin-top:6px}
+.endnote a{color:var(--accent-2)}
+@media (min-width:640px){ h1{font-size:34px} }
+</style>
+</head>
+<body data-visualization-style="knowledge-technology">
+<div class="wrap">
+  <p class="kicker">开源双件套</p>
+  <h1>若拙 × 提要：轻量智能体双件套</h1>
+  <div class="hero-btns">
+    <a class="btn green" href="https://github.com/tanbopiao/ruozhuo">GitHub · 若拙 ruozhuo</a>
+    <a class="btn blue" href="https://github.com/tanbopiao/tiyao">GitHub · 提要 tiyao</a>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 360 300" role="img" aria-label="若拙包在模型外面，提要压在上下文里面的关系示意">
+      <text x="10" y="18" font-size="13" font-weight="700" fill="#0e7a52">若拙 · 外壳</text>
+      <rect x="10" y="28" width="160" height="96" rx="8" fill="none" stroke="#0e7a52" stroke-width="2"/>
+      <rect x="34" y="56" width="112" height="40" rx="5" fill="#e8eee9" stroke="#d2dcd5"/>
+      <text x="90" y="80" font-size="13" text-anchor="middle" fill="#1c2a24">模型</text>
+      <text x="90" y="46" font-size="12" text-anchor="middle" fill="#5a6b62">200词提示＋bash工具</text>
+      <text x="90" y="112" font-size="12" text-anchor="middle" fill="#5a6b62">记录·计量·保险丝</text>
+      <line x1="10" y1="150" x2="170" y2="150" stroke="#d2dcd5" stroke-width="1"/>
+      <text x="10" y="172" font-size="12" fill="#5a6b62">任务从外进，命令由壳执行</text>
+      <text x="190" y="18" font-size="13" font-weight="700" fill="#3556c4">提要 · 内里</text>
+      <rect x="190" y="40" width="160" height="14" rx="4" fill="#e8eee9" stroke="#d2dcd5"/>
+      <text x="270" y="72" font-size="12" text-anchor="middle" fill="#5a6b62">超长上下文</text>
+      <line x1="270" y1="82" x2="270" y2="102" stroke="#3556c4" stroke-width="2"/>
+      <polygon points="265,100 275,100 270,110" fill="#3556c4"/>
+      <rect x="214" y="112" width="112" height="14" rx="4" fill="none" stroke="#3556c4" stroke-width="2"/>
+      <text x="270" y="146" font-size="12" text-anchor="middle" fill="#5a6b62">压回训练窗口</text>
+      <line x1="190" y1="150" x2="350" y2="150" stroke="#d2dcd5" stroke-width="1"/>
+      <text x="190" y="172" font-size="12" fill="#5a6b62">块级挑重点，λ 调取舍</text>
+      <text x="10" y="212" font-size="13" font-weight="700" fill="#1c2a24">一外一内，互不替代</text>
+      <text x="10" y="236" font-size="12" fill="#5a6b62">长任务里可以接力：提要先压上下文，</text>
+      <text x="10" y="256" font-size="12" fill="#5a6b62">若拙再驱动模型把活干完。</text>
+      <text x="10" y="284" font-size="12" fill="#5a6b62">两个单文件，纯标准库，MIT 许可。</text>
+    </svg>
+    <figcaption>若拙包在模型外面让它动手，提要压在上下文里面省窗口——一外一内，互不替代。</figcaption>
+  </figure>
+
+  <p class="lead">两个单文件开源工具，给大模型配一副最薄的挽具：一个让模型能动手干活，一个把超长上下文压回窗口。零依赖、MIT 许可，拷到任何一台有 Python 的机器就能跑。</p>
+
+  <section class="mod">
+    <div class="mod-head">
+      <span class="mod-num green">01</span>
+      <h2>若拙 ruozhuo · 极简 agent harness</h2>
+    </div>
+    <p>模型负责想，若拙负责让它能做：约 200 词系统提示＋1 个 bash 工具＋可自编辑对话记录＋用量计量，全部装进 530 行纯标准库。同一文件既是命令行工具，加一个参数就是 MCP 服务。</p>
+    <div class="spec">
+      <span>530 行单文件</span><span>零依赖</span><span>启动 83ms</span><span>内存峰值 22.6MB</span><span>MIT</span>
+    </div>
+    <h3>适合</h3>
+    <ul>
+      <li>一句指令跑完整任务循环：建文件、写内容、跑命令、读回确认；</li>
+      <li>常驻服务器随叫随到，或给其他智能体当 MCP 工具挂载；</li>
+      <li>配旗舰模型，把每一分算力花在任务本身。</li>
+    </ul>
+    <div class="boundary">
+      <p><span class="tag">边界</span>无沙箱，bash 继承宿主机权限——只在可信环境用；壳不教不兜底，轻量模型撑不起裸奔。</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/tanbopiao/ruozhuo">GitHub 仓库</a>
+      <a href="https://gitcode.com/zongyuangen/ruozhuo">GitCode 镜像</a>
+      <a href="https://arxiv.org/abs/2612.02442">上游论文 FreeHand</a>
+    </div>
+  </section>
+
+  <section class="mod">
+    <div class="mod-head">
+      <span class="mod-num blue">02</span>
+      <h2>提要 tiyao · 长上下文压缩算子</h2>
+    </div>
+    <p>Pack 位置映射＋Pick 块级跳过＋LogN 缩放，把超窗上下文压回训练窗口：约 590 行，映射与判据全是纯函数，torch 只是可选依赖。λ→0 时一字不丢，与稠密参考误差小于 1e-4。</p>
+    <div class="spec">
+      <span>约 590 行</span><span>纯函数核心</span><span>λ 可校准</span><span>19 项测试</span><span>MIT</span>
+    </div>
+    <h3>适合</h3>
+    <ul>
+      <li>上下文要撑爆窗口时，按块挑重点压回去；</li>
+      <li>用 <code>calibrate_lambda</code> 按目标稀疏率校准取舍；</li>
+      <li>做块级稀疏注意力的参考实现。</li>
+    </ul>
+    <div class="boundary">
+      <p><span class="tag">边界</span>纯 PyTorch 参考实现：只保证方法正确，不复制上游 GPU 内核加速，别拿它拼速度。</p>
+    </div>
+    <div class="links">
+      <a href="https://github.com/tanbopiao/tiyao">GitHub 仓库</a>
+      <a href="https://gitcode.com/zongyuangen/tiyao">GitCode 镜像</a>
+      <a href="https://arxiv.org/abs/2612.01902">上游论文 PickPack</a>
+    </div>
+  </section>
+
+  <section class="mod">
+    <div class="mod-head">
+      <span class="mod-num green">03</span>
+      <h2>一张表对照</h2>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <tr><th>维度</th><th class="rz">若拙</th><th class="ty">提要</th></tr>
+        <tr><td>一句话定位</td><td>模型外面的壳，让它能动手</td><td>上下文里面的刀，把长文压回窗口</td></tr>
+        <tr><td>管什么</td><td>提示、工具执行、记录、计量</td><td>位置映射、块级取舍、参数校准</td></tr>
+        <tr><td>调用入口</td><td><code>--mcp</code> 参数形式</td><td><code>mcp</code> 子命令形式</td></tr>
+        <tr><td>适用前提</td><td>模型够强、环境可信</td><td>追求方法正确而非速度</td></tr>
+        <tr><td>定名出处</td><td>《道德经》大巧若拙</td><td>《进学解》记事者必提其要</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section class="mod">
+    <div class="mod-head">
+      <span class="mod-num">04</span>
+      <h2>组合起来怎么用</h2>
+    </div>
+    <ol class="steps">
+      <li data-n="1"><b>上下文太长先过提要。</b>超窗内容用映射和稀疏化压回窗口，λ 按目标稀疏率校准。</li>
+      <li data-n="2"><b>压好的任务交给若拙。</b>它驱动模型跑任务循环，执行命令、维护记录、计量用量。</li>
+      <li data-n="3"><b>当 MCP 服务挂载。</b>两件都支持 MCP，可被任何智能体当工具调用。</li>
+    </ol>
+  </section>
+
+  <div class="endnote">
+    <p>出处与许可：两件均为独立轻量复刻，零代码血缘，MIT 许可。若拙的上游是 microsoft/FreeHand（<a href="https://arxiv.org/abs/2612.02442">arXiv:2612.02442</a>）；提要是 PickPack（<a href="https://arxiv.org/abs/2612.01902">arXiv:2612.01902</a>）的独立实现，上游代码未发布。定名分别出自《道德经》「大巧若拙」与韩愈《进学解》「记事者必提其要」。</p>
+  </div>
+</div>
+</body>
+</html>
