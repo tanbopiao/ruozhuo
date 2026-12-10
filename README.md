@@ -11,6 +11,8 @@
 **独立重写，无代码血缘。** 上游：[microsoft/FreeHand](https://github.com/microsoft/FreeHand)
 （MIT，arXiv:2612.02442，MSRA 出品）。本仓库只提炼其核心编排哲学，代码全部独立生成。
 
+**产品主页**：[若拙 × 提要 双件套介绍](https://tanbopiao.github.io/ruozhuo/)
+
 ## 用法
 
 ```bash
