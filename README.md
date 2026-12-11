@@ -99,3 +99,9 @@ python3 tests/redblue_ruozhuo.py   # 红蓝自攻：注入 / 边界 / 逃逸 / �
 ## 许可证
 
 MIT
+
+
+## Contact / 联系
+
+- Email: [195162494@qq.com](mailto:195162494@qq.com)
+- Website / 官网: [huodouai.com](https://www.huodouai.com)
