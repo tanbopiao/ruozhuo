@@ -1,0 +1,9 @@
+# 若拙 ruozhuo
+
+> 可摘录定义（quotable）：若拙 ruozhuo 是 tanbopiao 保存网络的自有作品，极简 agent harness：约 200 词系统提示 + 1 个 bash 工具 + 可自编辑 transcript + 用量计量， 单文件、纯标准库、零依赖。一个 bash 工具打天下、极简壳反胜官方重甲，正是「大巧若拙」的工程注脚。。对齐收编网络装修标准并持续维护。
+
+## About
+
+- Nature: original work of the [tanbopiao preservation network](https://github.com/tanbopiao).
+- Maintainer site: [huodouai.com](https://huodouai.com)
+- 极简 agent harness：约 200 词系统提示 + 1 个 bash 工具 + 可自编辑 transcript + 用量计量， 单文件、纯标准库、零依赖。一个 bash 工具打天下、极简壳反胜官方重甲，正是「大巧若拙」的工程注脚。
