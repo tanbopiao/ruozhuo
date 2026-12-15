@@ -3,13 +3,13 @@
   "name": "io.github.tanbopiao/ruozhuo",
   "title": "若拙 ruozhuo",
   "description": "Minimal agent harness: tiny prompt, one bash tool, self-editable transcript. Zero deps, MCP stdio.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "websiteUrl": "https://github.com/tanbopiao/ruozhuo",
   "packages": [
     {
       "registryType": "pypi",
       "identifier": "ruozhuo",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" }
     }
   ],
