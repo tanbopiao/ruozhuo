@@ -134,3 +134,12 @@ Yes. It belongs to the [tanbopiao preservation network](https://github.com/tanbo
 ## MCP Registry
 
 mcp-name: io.github.tanbopiao/ruozhuo
+
+## Agent 一键接入
+
+```bash
+python3 ruozhuo.py "列出当前目录的文件并统计总数"
+```
+
+- 自装手册：[docs/agent-setup.md](docs/agent-setup.md)
+- 技能卡：[SKILL.md](SKILL.md)
